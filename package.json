@@ -1,0 +1,16 @@
+{
+   "type":"module",
+  "dependencies": {
+    "css-loader": "^7.1.5",
+    "html": "^1.0.0",
+    "html-webpack-plugin": "^5.6.8",
+    "loader": "^2.1.1",
+    "style-loader": "^4.0.0",
+    "url-loader": "^4.1.1",
+    "webpack": "^5.113.0"
+  },
+  "devDependencies": {
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
+  }
+}
