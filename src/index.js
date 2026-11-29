@@ -1,10 +1,10 @@
 import "./weather.css"
 import { weather } from "./weather.js"
 let fahrenCel = document.createElement("button")
-let weatherTemp = document.createElement("div")
-let weatherWind = document.createElement("div")
-let weatherFeel = document.createElement("div")
+fahrenCel.classList.toggle("convert")
+fahrenCel.textContent="Convert to Farhen and Cel"
 let weatherName = document.createElement("div")
+let weatherHold = document.createElement("div")
 let weatherDiv = document.createElement("legend")
 weatherDiv.classList.add("weather")
 let body =document.querySelector("body")
@@ -26,10 +26,7 @@ body.appendChild(weatherDiv)
 body.appendChild(fahrenCel)
 function weatherAppend(){
    weatherDiv.appendChild(weatherName)
-weatherDiv.appendChild(weatherTemp)
-weatherDiv.appendChild(weatherWind)
-weatherDiv.appendChild(weatherFeel)
-
+  
 }
 
 
@@ -54,14 +51,21 @@ enter.addEventListener("click", event => {
        weatherName.textContent= `${weatherData.address}, 
        Temp:${weatherData.currentConditions.temp} C, 
        Humidity:${weatherData.currentConditions.humidity}
-        Time:${weatherData.currentConditions.datetime} `
+        Time:${weatherData.currentConditions.datetime}
+        Longitude:${weatherData.longitude} 
+        Latitude: ${weatherData.latitude}  
+        Windspeed: ${weatherData.currentConditions.windspeed}
+        Timezone: ${weatherData.timezone}
+        Condition: ${weatherData.currentConditions.conditions}
+        Rain Chance: ${weatherData.currentConditions.precipprob}`
+       
     }
 
 
 
     fahrenCel.addEventListener("click", event => {
  (async function (){
-   
+
     console.log(new Array(response.url))
     if(new Array(response.url).includes(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${input.value}?unitGroup=metric`))
       {
@@ -72,7 +76,13 @@ enter.addEventListener("click", event => {
        weatherName.textContent= `${weatherData.address}, 
        Temp:${weatherData.currentConditions.temp} F, 
        Humidity:${weatherData.currentConditions.humidity}
-        Time:${weatherData.currentConditions.datetime} `
+        Time:${weatherData.currentConditions.datetime} 
+         Longitude:${weatherData.longitude} 
+        Latitude: ${weatherData.latitude}
+        Windspeed: ${weatherData.currentConditions.windspeed}
+        Timezone: ${weatherData.timezone}
+        Condition: ${weatherData.currentConditions.conditions}
+        Rain Chance: ${weatherData.currentConditions.precipprob}`
         
     }
     else if(new Array(response.url).includes(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${input.value}?unitGroup=us`)){
@@ -83,7 +93,13 @@ enter.addEventListener("click", event => {
        weatherName.textContent= `${weatherData.address}, 
        Temp:${weatherData.currentConditions.temp} C, 
        Humidity:${weatherData.currentConditions.humidity}
-        Time:${weatherData.currentConditions.datetime} `
+        Time:${weatherData.currentConditions.datetime}
+         Longitude:${weatherData.longitude} 
+        Latitude: ${weatherData.latitude}
+        Windspeed: ${weatherData.currentConditions.windspeed}
+        Timezone: ${weatherData.timezone}
+         Condition: ${weatherData.currentConditions.conditions}
+         Rain Chance: ${weatherData.currentConditions.precipprob} `
       console.log(weatherDatV2)
     }
       
@@ -91,7 +107,8 @@ enter.addEventListener("click", event => {
 })
 
 
-    weatherAppend()
+   
+   weatherAppend()
     return (weatherData.address, weatherData.currentConditions)
 
    })()
